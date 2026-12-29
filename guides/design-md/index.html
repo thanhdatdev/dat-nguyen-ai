@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a DESIGN.md that Claude follows | Dat Nguyen</title>
+<meta name="description" content="One file that stops every new screen from getting its own colours.">
+<link rel="canonical" href="https://thanhdatdev.github.io/dat-nguyen-ai/guides/design-md/">
+<meta property="og:title" content="Write a DESIGN.md that Claude follows | Dat Nguyen">
+<meta property="og:description" content="One file that stops every new screen from getting its own colours.">
+<meta property="og:url" content="https://thanhdatdev.github.io/dat-nguyen-ai/guides/design-md/">
+<meta property="og:image" content="https://thanhdatdev.github.io/dat-nguyen-ai/img/desk.jpg">
+<meta name="theme-color" content="#F4F6F8">
+<script>
+document.documentElement.classList.add('js');
+if (window.WebGL2RenderingContext && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('can-3d');
+</script>
+<link rel="preload" href="../../fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=13">
+<link rel="stylesheet" href="../../css/tokens.css?v=13">
+<link rel="stylesheet" href="../../css/components.css?v=13">
+<link rel="stylesheet" href="../../css/page.css?v=13">
+<link rel="stylesheet" href="../../css/inner.css?v=13">
+</head>
+<body>
+<a class="button skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../">Dat Nguyen</a>
+    <nav aria-label="Site"><ul class="links"><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../guides/" aria-current="true">Guides</a></li></ul></nav>
+    
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../">Guides</a></li><li aria-current="page">DESIGN.md</li></ol></nav>
+    <article>
+      <header class="intro plain">
+        <div>
+          <h1>Write a DESIGN.md that Claude follows</h1>
+          <p class="lede">The first look Claude gave HyperClip was purple and glowing, with serif letters and round pills. I turned it down. Then we wrote the design into one file, and every screen since goes by it.</p>
+        </div>
+        
+      </header>
+      <section class="part" aria-labelledby="parts">
+        <h2 id="parts">What goes in</h2>
+        <ol class="steps"><li><h3>A picture in one sentence</h3><p>Mine: “A film cutting room: neutral grey walls so the colour in the picture is judged honestly, and one yellow wax pencil for marking the chosen take.” It decides things no list of colours can.</p></li><li><h3>Roles for colours</h3><p>Say what each colour does. In mine the yellow fills one thing, the main button. When a colour has a job, Claude stops using it as decoration.</p></li><li><h3>Few numbers</h3><p>A 4 px grid, 32 px rows, corners of 6 to 8, 12 and 16. Three or four values are easier to follow than a scale of twelve.</p></li><li><h3>One signature</h3><p>A hand-drawn pencil stroke under the current tab, followed by the words “use the stroke nowhere else”.</p></li><li><h3>How things behave</h3><p>One main button per screen. A chosen picture gets a border and a word, so colour isn’t the only sign. Drag any border, and a double-click resets it.</p></li><li><h3>Names</h3><p>My app had six names for making a video. The file now lists the ones that are allowed.</p></li><li><h3>A list of nevers</h3><p>Mine: gradients, glows, coloured shadows, glass, emoji as icons, cards inside cards, greeting headlines, invented numbers, decorative animation.</p></li></ol>
+      </section>
+      <section class="part" aria-labelledby="template">
+        <h2 id="template">The template</h2>
+        <div class="prose"><p>Replace everything in square brackets. Half a page is enough to begin.</p></div><div class="prompt file" data-prompt>
+          <div class="prompt-head"><h3>DESIGN.md</h3><div class="actions"><a class="button" href="../files/DESIGN.md" download>Download</a><button class="button copy" type="button" data-copy><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div></div>
+          <p class="prompt-text" tabindex="0" role="region" aria-label="DESIGN.md"># Design: [one sentence that paints a picture]
+
+[Two sentences. What place or object does this look like, and what is the one colour or shape that stands out? What is the only rich colour on screen?]
+
+Every colour, font and size is defined once, in [path to your token file]. Never write one anywhere else.
+
+## Colour
+- `--ground`, `--panel`, `--raised`: the greys. They show depth. Shadows are only for things that float.
+- `--ink`, `--muted`: text. Nothing else is text.
+- `--accent`: fills one thing, the main button.
+- [Any colour with a fixed meaning, and what it means]
+
+## Type
+- [Font] for text, 400. Headings 500.
+- [Mono font] for time, money and code only.
+- Body is [size]. Sentence case everywhere.
+
+## Space and shape
+- [4] px grid. Rows are [32] px.
+- Corners: [6] controls, [12] cards, [16] dialogs.
+- The page must work at [360], [768] and [1440] px.
+
+## Signature
+[One detail people will remember. Say where it is used, then: use it nowhere else.]
+
+## How things behave
+- One main button per screen.
+- Every action can be undone. Say how.
+- Empty, loading, error and done each have words of their own.
+- Colour is never the only sign of a state.
+- Motion says that something changed. It stops with reduced motion.
+
+## Words
+- Say what happens. No exclamation marks.
+- One name for one thing. The names are: [list them]
+
+## Never
+[Gradients, glows, glass, emoji as icons, cards inside cards, invented numbers, decorative animation.]</p>
+          <div class="result" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
+        </div>
+      </section>
+      <section class="part" aria-labelledby="have">
+        <h2 id="have">Or let Claude write the first draft</h2>
+        <div class="prompt" data-prompt>
+          <div class="prompt-head"><h3>For a project that already has screens</h3><button class="button copy" type="button" data-copy><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+          <p class="prompt-text" tabindex="-1">Read the styles and screens of this project. Write DESIGN.md from what is really there: the colours with the job each one does, type, spacing, corners, and how buttons, lists, dialogs and errors behave. Where two screens do the same thing in different ways, don’t choose. List both and ask me. End with a list called Never, taken from what I have turned down. Keep it under 80 lines and change no code.</p>
+          <div class="result" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
+        </div>
+      </section>
+      <section class="part" aria-labelledby="keep">
+        <h2 id="keep">Make it stick</h2>
+        <dl class="rules"><div><dt>Point to it</dt><dd>Put this line in <code>CLAUDE.md</code>: “Before changing any screen, read DESIGN.md.”</dd></div><div><dt>Define colours once</dt><dd>All of them live in one file. A script refuses a colour written anywhere else. <a href="../automatic-checks/">The script is here</a>.</dd></div><div><dt>Look at real sizes</dt><dd>I walk through every page at four window sizes after each change. The first run found a page that was cut off with large letters.</dd></div><div><dt>Change it in the same step</dt><dd>When a screen pattern changes, DESIGN.md changes with it. An old rule is worse than none.</dd></div></dl>
+      </section>
+    </article>
+    <section class="next" aria-labelledby="next">
+      <h2 id="next">Next</h2>
+      <ul class="guides"><li><h3><a href="../project-notes/">Give Claude notes it will use</a></h3></li><li><h3><a href="../automatic-checks/">Let a script remember your rules</a></h3></li></ul>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap"><div><h2><a href="../../drawn-by-nobody/">Drawn by Nobody</a></h2><ul><li><a href="https://www.youtube.com/@drawnbynobodyfilms">YouTube<span class="sr">: Drawn by Nobody</span></a></li><li><a href="https://www.facebook.com/drawnbynobody">Facebook<span class="sr">: Drawn by Nobody</span></a></li></ul></div><div><h2><a href="../../ai-knowledge/">AI Knowledge</a></h2><ul><li><a href="https://www.youtube.com/@kienthucai_vn">YouTube<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.facebook.com/kienthucaivn">Facebook<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.tiktok.com/@kienthucai_vn">TikTok<span class="sr">: AI Knowledge</span></a></li></ul></div><div><h2><a href="../../guides/">Guides</a></h2><ul><li><a href="../../guides/save-tokens/">Save tokens</a></li><li><a href="../../guides/design-md/">DESIGN.md</a></li><li><a href="../../guides/project-notes/">Project notes</a></li></ul></div></div>
+</footer>
+<script src="../../js/page.js?v=13" defer></script>
+<script>if (document.documentElement.classList.contains('can-3d')) import('../../js/scene.min.js?v=13').catch(() => document.documentElement.classList.remove('can-3d'));</script>
+</body>
+</html>

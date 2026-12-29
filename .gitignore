@@ -1,8 +1,8 @@
 # Private notes and working files: never published
-PRODUCT.md
-DESIGN.md
-docs/
-.impeccable/
+/PRODUCT.md
+/DESIGN.md
+/docs/
+/.impeccable/
 draw/out/
 __pycache__/
 .DS_Store

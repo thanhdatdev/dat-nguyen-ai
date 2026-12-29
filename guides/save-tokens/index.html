@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spend fewer tokens on the same work | Dat Nguyen</title>
+<meta name="description" content="Where 35.7 million tokens went in one night, and eight habits that cut the waste.">
+<link rel="canonical" href="https://thanhdatdev.github.io/dat-nguyen-ai/guides/save-tokens/">
+<meta property="og:title" content="Spend fewer tokens on the same work | Dat Nguyen">
+<meta property="og:description" content="Where 35.7 million tokens went in one night, and eight habits that cut the waste.">
+<meta property="og:url" content="https://thanhdatdev.github.io/dat-nguyen-ai/guides/save-tokens/">
+<meta property="og:image" content="https://thanhdatdev.github.io/dat-nguyen-ai/img/desk.jpg">
+<meta name="theme-color" content="#F4F6F8">
+<script>
+document.documentElement.classList.add('js');
+if (window.WebGL2RenderingContext && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('can-3d');
+</script>
+<link rel="preload" href="../../fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=13">
+<link rel="stylesheet" href="../../css/tokens.css?v=13">
+<link rel="stylesheet" href="../../css/components.css?v=13">
+<link rel="stylesheet" href="../../css/page.css?v=13">
+<link rel="stylesheet" href="../../css/inner.css?v=13">
+</head>
+<body>
+<a class="button skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../">Dat Nguyen</a>
+    <nav aria-label="Site"><ul class="links"><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../guides/" aria-current="true">Guides</a></li></ul></nav>
+    
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../">Guides</a></li><li aria-current="page">Save tokens</li></ol></nav>
+    <article>
+      <header class="intro">
+        <div>
+          <h1>Spend fewer tokens on the same work</h1>
+          <p class="lede">I made an 8-minute video in one long chat with Claude. Nearly everything it used in the second half went on reading that same chat again.</p>
+        </div>
+        <div class="prop" data-prop="notes" aria-hidden="true"></div>
+      </header>
+      <section class="part" aria-labelledby="went">
+        <h2 id="went">Where the tokens went</h2>
+        <table><caption>One video, 26 December 2026. The count includes text read again from the cache, which costs less than new text.</caption><thead><tr><th scope="col">Work</th><th scope="col">Time</th><th scope="col">Tokens</th></tr></thead><tbody><tr><th scope="row">Topic, trials and script</th><td>17 minutes</td><td>5.9 million</td></tr><tr><th scope="row">Voice, drawings, scenes and film</th><td>68 minutes</td><td>29.8 million</td></tr></tbody></table><div class="prose"><p>Of those 29.8 million, 97% was the old conversation. Every new message sends the whole chat again, so message 200 costs far more than message 2, even when it says the same thing.</p></div>
+      </section>
+      <section class="part" aria-labelledby="habits">
+        <h2 id="habits">Eight habits</h2>
+        <ol class="steps"><li><h3>One stage, one session</h3><p>Script, preview and film each start fresh. The new session gets the approved files, never the talk that led to them.</p></li><li><h3>Stop before the expensive part</h3><p>I first saw a picture when nearly everything was spent. Now I approve the words, then a preview, then the rest.</p></li><li><h3>Make a preview you keep</h3><p>The first 20 to 30 seconds as they will be, and one still for each later part. All of it goes into the finished film.</p></li><li><h3>Shorten what every session reads</h3><p>My notes had grown to 21,000 tokens, read at the start of every session. I kept all 188 lessons and moved most of them to files that load only when Claude opens that part of the code.</p></li><li><h3>Ask small questions separately</h3><p>A question with no tools and no files is cheap. Sorting a channel’s notes into 27 rules and finding four contradictions took 10,895 tokens and 35 seconds.</p></li><li><h3>Keep the answers</h3><p>Save each answer beside the question. Ask again only when the question changes, and a stopped job goes on where it was.</p></li><li><h3>Set a limit that pauses</h3><p>When a stage reaches its limit, it stops and asks. Nothing that was finished is lost.</p></li><li><h3>Print the answer, not the log</h3><p>Let a script count, filter or search, and show Claude only the result. One of mine prints a one-line description of every file, so Claude doesn’t open ten files to find one.</p></li></ol>
+      </section>
+      <section class="part" aria-labelledby="prompts">
+        <h2 id="prompts">Change sessions without losing anything</h2>
+        <div class="prompt" data-prompt>
+          <div class="prompt-head"><h3>At the end of a session</h3><button class="button copy" type="button" data-copy><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+          <p class="prompt-text" tabindex="-1">We are about to continue in a new session. Write HANDOVER.md for someone who has not seen this chat. Include: what we are making and why, what I approved in my own words, the files that matter with one line each, what is still open, and what we tried that failed and why. Leave out how the conversation went. Keep it under one page.</p>
+          <div class="result" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
+        </div><div class="prompt" data-prompt>
+          <div class="prompt-head"><h3>At the start of the next one</h3><button class="button copy" type="button" data-copy><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+          <p class="prompt-text" tabindex="-1">Read HANDOVER.md and only the files it names. Tell me in three sentences what you will do next and what you will not touch. Wait for my yes before you begin.</p>
+          <div class="result" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
+        </div>
+      </section>
+      <section class="part" aria-labelledby="unknown">
+        <h2 id="unknown">What I don’t know yet</h2>
+        <div class="prose"><p>I haven’t made a full film in separate stages yet, so I can’t say how many tokens that saves. The numbers above are measured. The stages are my answer to them.</p></div>
+      </section>
+    </article>
+    <section class="next" aria-labelledby="next">
+      <h2 id="next">Next</h2>
+      <ul class="guides"><li><h3><a href="../design-md/">Write a DESIGN.md that Claude follows</a></h3></li><li><h3><a href="../project-notes/">Give Claude notes it will use</a></h3></li></ul>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap"><div><h2><a href="../../drawn-by-nobody/">Drawn by Nobody</a></h2><ul><li><a href="https://www.youtube.com/@drawnbynobodyfilms">YouTube<span class="sr">: Drawn by Nobody</span></a></li><li><a href="https://www.facebook.com/drawnbynobody">Facebook<span class="sr">: Drawn by Nobody</span></a></li></ul></div><div><h2><a href="../../ai-knowledge/">AI Knowledge</a></h2><ul><li><a href="https://www.youtube.com/@kienthucai_vn">YouTube<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.facebook.com/kienthucaivn">Facebook<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.tiktok.com/@kienthucai_vn">TikTok<span class="sr">: AI Knowledge</span></a></li></ul></div><div><h2><a href="../../guides/">Guides</a></h2><ul><li><a href="../../guides/save-tokens/">Save tokens</a></li><li><a href="../../guides/design-md/">DESIGN.md</a></li><li><a href="../../guides/project-notes/">Project notes</a></li></ul></div></div>
+</footer>
+<script src="../../js/page.js?v=13" defer></script>
+<script>if (document.documentElement.classList.contains('can-3d')) import('../../js/scene.min.js?v=13').catch(() => document.documentElement.classList.remove('can-3d'));</script>
+</body>
+</html>

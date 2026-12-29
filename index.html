@@ -9,120 +9,105 @@
 <meta property="og:description" content="Two channels: Drawn by Nobody and AI Knowledge.">
 <meta property="og:image" content="https://thanhdatdev.github.io/dat-nguyen-ai/img/desk.jpg">
 <meta name="theme-color" content="#F4F6F8">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+if (window.WebGL2RenderingContext && !(navigator.connection && navigator.connection.saveData)) {
+  document.documentElement.classList.add('can-3d');
+}
+</script>
+<link rel="preload" href="img/town-lines.webp" as="image" type="image/webp">
 <link rel="preload" href="fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/fonts.css?v=13">
+<link rel="stylesheet" href="css/tokens.css?v=13">
+<link rel="stylesheet" href="css/components.css?v=13">
+<link rel="stylesheet" href="css/page.css?v=13">
+<link rel="stylesheet" href="css/inner.css?v=13">
 </head>
 <body>
 <a class="button skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#main">Dat Nguyen</a>
-    <nav aria-label="Page"><ul class="links"><li><a href="#drawn-by-nobody">Drawn by Nobody</a></li><li><a href="#ai-knowledge">AI Knowledge</a></li></ul></nav>
+    <nav aria-label="Site"><ul class="links"><li><a href="./" aria-current="page">Home</a></li><li><a href="about/">About</a></li><li><a href="projects/">Projects</a></li><li><a href="guides/">Guides</a></li></ul></nav>
   </div>
 </header>
 <main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1>I make films with AI and show you how</h1>
+      <p>I’m Dat Nguyen. A free drawing model on my Mac makes the pictures, this town included.</p>
+      <a class="button button-primary" href="#spot">Find what AI got wrong</a>
+    </div>
+    <div class="town" aria-hidden="true"><div class="lines"></div></div>
+  </section>
   <div class="wrap">
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>I make films with AI and show you how</h1>
-        <p style="--i:1">I’m Dat Nguyen, and I run two channels from home: Drawn by Nobody and AI Knowledge. AI drew every picture on this page on my Mac, and you can read the prompt behind each one.</p>
-        <div class="actions" style="--i:2"><a class="button button-primary" href="https://www.youtube.com/@drawnbynobodyfilms">Watch Drawn by Nobody</a><a class="button" href="https://www.youtube.com/@kienthucai_vn">Watch AI Knowledge</a></div>
+    <section class="spot" id="spot" aria-labelledby="spot-title">
+      <header><h2 id="spot-title">Find what AI got wrong</h2><p>Tap the mistake in each drawing.</p></header>
+      <div class="rounds">
+        <article class="round" data-spots="[[80.4, 48.6, 5], [92, 80, 12]]">
+          <div class="scene"><img src="img/spot-room.webp" width="1152" height="768" loading="lazy" decoding="async" alt="A room with a birdcage by the window, a violin, a desk, a door and a stove"><i style="--x:80.4;--y:48.6;--r:5"></i><i style="--x:92;--y:80;--r:12"></i></div>
+          <div class="ask">
+            <h3>Mozart’s living room, 1784</h3>
+            <p>Something in this room hasn’t been invented yet.</p>
+            <p class="miss" role="status"></p>
+            <p class="answer" tabindex="-1">The light switch by the door. The kitchen stove with a glass door doesn’t belong there either. <a href="drawn-by-nobody/mozart-smiling/">See more of his 1784</a></p>
+            <div class="actions"><button class="button" type="button" data-tell>Show me</button><button class="button" type="button" data-next>Next picture</button></div>
+          </div>
+        </article>
+        <article class="round" data-spots="[[51.5, 29, 7], [45.8, 59.7, 7]]">
+          <div class="scene"><img src="img/spot-lantern.webp" width="1280" height="720" loading="lazy" decoding="async" alt="An old man and a woman in a kimono seen from behind, beside a pond at night"><i style="--x:51.5;--y:29;--r:7"></i><i style="--x:45.8;--y:59.7;--r:7"></i></div>
+          <div class="ask">
+            <h3>One old man, one lantern</h3>
+            <p>I asked for one small lantern on a stick. What did I get?</p>
+            <p class="miss" role="status"></p>
+            <p class="answer" tabindex="-1">Two lanterns. One of them was painted out before the film. <a href="drawn-by-nobody/banned-word/">Read about the ghost</a></p>
+            <div class="actions"><button class="button" type="button" data-tell>Show me</button><button class="button" type="button" data-next>Next picture</button></div>
+          </div>
+        </article>
+        <article class="round" data-spots="[[55, 23, 13], [45, 17, 10], [70, 82, 10]]">
+          <div class="scene"><img src="img/spot-arms.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A noodle seller in a headband holds up his hands behind a steaming pot"><i style="--x:55;--y:23;--r:13"></i><i style="--x:45;--y:17;--r:10"></i><i style="--x:70;--y:82;--r:10"></i></div>
+          <div class="ask">
+            <h3>The noodle seller</h3>
+            <p>He should hold one hand in front of his head.</p>
+            <p class="miss" role="status"></p>
+            <p class="answer" tabindex="-1">He has three arms, and I think he’s playing peekaboo. <a href="drawn-by-nobody/banned-word/">Read about the ghost</a></p>
+            <div class="actions"><button class="button" type="button" data-tell>Show me</button><button class="button" type="button" data-next>Start again</button></div>
+          </div>
+        </article>
       </div>
-      <nav class="hub" aria-label="The four pictures">
-        <svg class="spokes" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g0" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="16" y2="16"><stop offset=".75" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--shadow-dark)"/></linearGradient><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="84" y2="16"><stop offset=".75" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--shadow-dark)"/></linearGradient><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="16" y2="84"><stop offset=".75" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--shadow-dark)"/></linearGradient><linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="84" y2="84"><stop offset=".75" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--shadow-dark)"/></linearGradient></defs><path d="M50 50L16 16" stroke="url(#g0)" vector-effect="non-scaling-stroke"/><path d="M50 50L84 16" stroke="url(#g1)" vector-effect="non-scaling-stroke"/><path d="M50 50L16 84" stroke="url(#g2)" vector-effect="non-scaling-stroke"/><path d="M50 50L84 84" stroke="url(#g3)" vector-effect="non-scaling-stroke"/></svg>
-        <div class="core" style="--x:50;--y:50">Dat Nguyen</div>
-        <a class="spoke pic" href="#anime" style="--x:16;--y:16;--i:1"><img src="img/desk-round.webp" width="400" height="400" alt=""><span>An anime film</span></a><a class="spoke pic" href="#mozart" style="--x:84;--y:16;--i:2"><img src="img/starling-round.webp" width="400" height="400" alt=""><span>Mozart’s starling</span></a><a class="spoke pic" href="#animal" style="--x:16;--y:84;--i:3"><img src="img/husky-round.webp" width="400" height="400" alt=""><span>Your animal twin</span></a><a class="spoke pic" href="#game" style="--x:84;--y:84;--i:4"><img src="img/alley-round.webp" width="400" height="400" alt=""><span>Your own game</span></a>
-      </nav>
     </section>
-    
-    <section class="channel" id="drawn-by-nobody" aria-labelledby="drawn-by-nobody-title">
-      <div class="channel-head"><h2 id="drawn-by-nobody-title">Drawn by Nobody</h2><p>Films made at home with AI, including the parts that broke. In English.</p><div class="actions"><a class="button" href="https://www.youtube.com/@drawnbynobodyfilms">YouTube</a><a class="button" href="https://www.facebook.com/drawnbynobody">Facebook</a></div></div>
-    <article class="problem" id="anime" aria-labelledby="anime-title">
-      <div class="story">
-        <h3 id="anime-title">I made a 43-second anime with Claude</h3>
-        <p>I asked for an anime fight at half past one in the morning, and by five I had a finished film. A free model on my own laptop did the drawings. In the biggest kick the hero has three hands, and I left them in.</p>
-        <a class="button" href="https://youtu.be/tna-OOTtMkA">Watch the film get made</a>
+    <div class="sides">
+      <section class="side" id="drawn-by-nobody" aria-labelledby="drawn-by-nobody-title">
+        <div class="prop" data-prop="film" aria-hidden="true"></div>
+        <header>
+          <h2 id="drawn-by-nobody-title"><a href="drawn-by-nobody/">Drawn by Nobody</a></h2>
+          <p>Films, and how they went wrong. In English.</p>
+        </header>
+        <div class="tiles"><a class="tile" href="drawn-by-nobody/43-second-anime/"><img src="img/desk.webp" width="1024" height="832" loading="lazy" decoding="async" alt=""><h3>A 43-second anime</h3></a><a class="tile" href="drawn-by-nobody/mozart-smiling/"><img src="img/starling.webp" width="1024" height="832" loading="lazy" decoding="async" alt=""><h3>Mozart won’t stop smiling</h3></a></div>
+      </section>
+      <section class="side" id="ai-knowledge" aria-labelledby="ai-knowledge-title">
+        <div class="prop" data-prop="steps" aria-hidden="true"></div>
+        <header>
+          <h2 id="ai-knowledge-title"><a href="ai-knowledge/">AI Knowledge</a></h2>
+          <p>One small job at a time, with the prompts.</p>
+        </header>
+        <div class="tiles"><a class="tile" href="ai-knowledge/animal-twin/"><img src="img/husky.webp" width="1024" height="832" loading="lazy" decoding="async" alt=""><h3>Your animal twin</h3></a><a class="tile" href="ai-knowledge/game-without-code/"><img src="img/alley.webp" width="1024" height="832" loading="lazy" decoding="async" alt=""><h3>A game without code</h3></a></div>
+      </section>
+    </div>
+    <section class="home-guides" id="guides" aria-labelledby="guides-title">
+      <div>
+        <h2 id="guides-title">Working with Claude?</h2>
+        <p>Eight guides with files and prompts to copy, from building my own video app.</p>
+        <a class="button" href="guides/">Read the guides</a>
       </div>
-      <div class="diagram art" data-art data-show="picture" role="group" aria-label="Picture and prompt: I made a 43-second anime with Claude">
-        <div class="board">
-          <img class="face picture" src="img/desk.webp" width="1024" height="832" loading="lazy" decoding="async" alt="A drawing desk by a window, with a pencil standing by itself next to a drawing of a rooster and an empty red chair">
-          <div class="face words" tabindex="-1"><p>An artist&#x27;s wooden drawing desk by a tall window, seen from the front. A pencil stands upright by itself on a large sheet of paper and is halfway through a line drawing of a rooster. The coral red chair is empty and pushed back. A cup of tea steams beside the paper. Nobody is there. Hand-drawn anime film look: confident dark ink lines, crisp two-tone cel shading, soft morning light, pale cool grey-white walls, charcoal darks and coral red as the only strong colour. The main subject sits in the centre with room around it. No people, no letters, no logo, no watermark.</p></div>
-        </div>
-        <div class="controls">
-          <fieldset class="choice"><legend>Show</legend><label><input type="radio" name="desk" value="picture" checked><span>Picture</span></label><label><input type="radio" name="desk" value="words"><span>Prompt</span></label></fieldset>
-          <button class="button" type="button" data-copy>Copy the prompt</button>
-        </div>
-        <div class="result" role="status"><svg class="icon icon-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><svg class="icon icon-fail" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
-      </div>
-    </article>
-    <article class="problem" id="mozart" aria-labelledby="mozart-title">
-      <div class="story">
-        <h3 id="mozart-title">It took 9 drawings to stop Mozart smiling</h3>
-        <p>In one scene, Mozart reads that his father is dead. The prompt said “mouth closed”, and the model gave him a grin. The film is about his pet starling, which was real. The light switch in a shop in 1784 wasn’t.</p>
-        <a class="button" href="https://youtu.be/Lf3HLghjvIs">Watch what went wrong</a>
-      </div>
-      <div class="diagram art" data-art data-show="picture" role="group" aria-label="Picture and prompt: It took 9 drawings to stop Mozart smiling">
-        <div class="board">
-          <img class="face picture" src="img/starling.webp" width="1024" height="832" loading="lazy" decoding="async" alt="A starling singing on a red writing desk with an open music book, next to a powdered wig on a stand">
-          <div class="face words" tabindex="-1"><p>A small dark starling with speckled feathers stands alone on an open music book on a coral red harpsichord and sings with an open beak. A white powdered wig rests on a wooden stand beside it, with nobody under it. The harpsichord stool is empty. An eighteenth century room with a tall window. Nobody is there. Hand-drawn anime film look: confident dark ink lines, crisp two-tone cel shading, soft morning light, pale cool grey-white walls, charcoal darks and coral red as the only strong colour. The main subject sits in the centre with room around it. No people, no letters, no logo, no watermark.</p></div>
-        </div>
-        <div class="controls">
-          <fieldset class="choice"><legend>Show</legend><label><input type="radio" name="starling" value="picture" checked><span>Picture</span></label><label><input type="radio" name="starling" value="words"><span>Prompt</span></label></fieldset>
-          <button class="button" type="button" data-copy>Copy the prompt</button>
-        </div>
-        <div class="result" role="status"><svg class="icon icon-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><svg class="icon icon-fail" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
-      </div>
-    </article>
-    </section>
-    <section class="channel" id="ai-knowledge" aria-labelledby="ai-knowledge-title">
-      <div class="channel-head"><h2 id="ai-knowledge-title">AI Knowledge</h2><p>How to use AI, step by step. In Vietnamese.</p><div class="actions"><a class="button" href="https://www.youtube.com/@kienthucai_vn">YouTube</a><a class="button" href="https://www.facebook.com/kienthucaivn">Facebook</a><a class="button" href="https://www.tiktok.com/@kienthucai_vn">TikTok</a></div></div>
-    <article class="problem" id="animal" aria-labelledby="animal-title">
-      <div class="story">
-        <h3 id="animal-title">Ask ChatGPT which animal you look like</h3>
-        <p>Send a clear photo of your face. ChatGPT picks the animal and draws the two of you side by side. I sent a cartoon character called Khoa the Night Owl and expected an owl. I got a husky in the same glasses. The free version can do it, a few pictures a day.</p>
-        <a class="button" href="https://youtu.be/9TCdxjaQ0A4">Watch the 3 steps</a>
-      </div>
-      <div class="diagram art" data-art data-show="picture" role="group" aria-label="Picture and prompt: Ask ChatGPT which animal you look like">
-        <div class="board">
-          <img class="face picture" src="img/husky.webp" width="1024" height="832" loading="lazy" decoding="async" alt="A husky with glasses and headphones sitting alone in a photo studio, next to a camera and an empty stool">
-          <div class="face words" tabindex="-1"><p>A husky dog with black rectangular glasses and white headphones round its neck sits alone on a coral red stool in a small photo studio and stares straight into an old camera on a tripod with a tired, serious face. Beside it stands a second, empty stool. Nobody is behind the camera. Hand-drawn anime film look: confident dark ink lines, crisp two-tone cel shading, soft morning light, pale cool grey-white walls, charcoal darks and coral red as the only strong colour. The main subject sits in the centre with room around it. No people, no letters, no logo, no watermark.</p></div>
-        </div>
-        <div class="controls">
-          <fieldset class="choice"><legend>Show</legend><label><input type="radio" name="husky" value="picture" checked><span>Picture</span></label><label><input type="radio" name="husky" value="words"><span>Prompt</span></label></fieldset>
-          <button class="button" type="button" data-copy>Copy the prompt</button>
-        </div>
-        <div class="result" role="status"><svg class="icon icon-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><svg class="icon icon-fail" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
-      </div>
-    </article>
-    <article class="problem" id="game" aria-labelledby="game-title">
-      <div class="story">
-        <h3 id="game-title">Make a game without writing any code</h3>
-        <p>In this game, a delivery rider dodges potholes, carts and a chicken in a narrow alley. I sent Claude three messages in plain Vietnamese, and it worked for about four minutes in total. I used a paid account.</p>
-        <a class="button" href="https://youtu.be/MXv-AESKFJU">Watch how I described it</a>
-      </div>
-      <div class="diagram art" data-art data-show="picture" role="group" aria-label="Picture and prompt: Make a game without writing any code">
-        <div class="board">
-          <img class="face picture" src="img/alley.webp" width="1024" height="832" loading="lazy" decoding="async" alt="A red delivery motorbike with no rider in a narrow alley, with a chicken crossing in front">
-          <div class="face words" tabindex="-1"><p>A small coral red delivery motorbike with a square box on the back drives by itself down a narrow Vietnamese alley between tall thin houses, seen from the front, with an empty saddle. A white chicken runs across the road in front of it. Potted plants and tangled power lines overhead. Nobody is riding and nobody is in the street. Hand-drawn anime film look: confident dark ink lines, crisp two-tone cel shading, soft morning light, pale cool grey-white walls, charcoal darks and coral red as the only strong colour. The main subject sits in the centre with room around it. No people, no letters, no logo, no watermark.</p></div>
-        </div>
-        <div class="controls">
-          <fieldset class="choice"><legend>Show</legend><label><input type="radio" name="alley" value="picture" checked><span>Picture</span></label><label><input type="radio" name="alley" value="words"><span>Prompt</span></label></fieldset>
-          <button class="button" type="button" data-copy>Copy the prompt</button>
-        </div>
-        <div class="result" role="status"><svg class="icon icon-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><svg class="icon icon-fail" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
-      </div>
-    </article>
-    </section>
-    <section class="more" id="videos" aria-labelledby="video-title">
-      <h2 id="video-title">More videos</h2>
-      <dl class="rows"><div><dt>Drawn by Nobody</dt><dd><ul class="list"><li><a href="https://youtu.be/Xl-AZ-6ouZg">I banned the word “face” and asked AI to draw a ghost</a></li><li><a href="https://youtu.be/V_5Z1Je1pjo">Nobody counted his hands</a></li></ul></dd></div><div><dt>AI Knowledge</dt><dd><ul class="list"><li><a href="https://youtu.be/p1Rj81HUE_Y">Why is ChatGPT so sure when it’s wrong?</a></li><li><a href="https://youtu.be/LQACCrxv_hE">PDFs using up your Claude limit? Remove the images in 3 steps</a></li><li><a href="https://youtu.be/LQKBs9NCbyk">Make a product ad from one photo with Claude and Remotion</a></li></ul></dd></div></dl>
+      <div class="prop" data-prop="notes" aria-hidden="true"></div>
     </section>
   </div>
 </main>
-<script src="js/page.js" defer></script>
+<footer class="foot">
+  <div class="wrap"><div><h2><a href="./drawn-by-nobody/">Drawn by Nobody</a></h2><ul><li><a href="https://www.youtube.com/@drawnbynobodyfilms">YouTube<span class="sr">: Drawn by Nobody</span></a></li><li><a href="https://www.facebook.com/drawnbynobody">Facebook<span class="sr">: Drawn by Nobody</span></a></li></ul></div><div><h2><a href="./ai-knowledge/">AI Knowledge</a></h2><ul><li><a href="https://www.youtube.com/@kienthucai_vn">YouTube<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.facebook.com/kienthucaivn">Facebook<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.tiktok.com/@kienthucai_vn">TikTok<span class="sr">: AI Knowledge</span></a></li></ul></div><div><h2><a href="./guides/">Guides</a></h2><ul><li><a href="./guides/save-tokens/">Save tokens</a></li><li><a href="./guides/design-md/">DESIGN.md</a></li><li><a href="./guides/project-notes/">Project notes</a></li></ul></div></div>
+</footer>
+<script src="js/page.js?v=13" defer></script>
+<script>if (document.documentElement.classList.contains('can-3d')) import('./js/scene.min.js?v=13').catch(() => document.documentElement.classList.remove('can-3d'));</script>
 </body>
 </html>

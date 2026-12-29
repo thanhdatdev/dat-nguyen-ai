@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let a script remember your rules | Dat Nguyen</title>
+<meta name="description" content="A small script that runs after every edit and tells Claude what it broke.">
+<link rel="canonical" href="https://thanhdatdev.github.io/dat-nguyen-ai/guides/automatic-checks/">
+<meta property="og:title" content="Let a script remember your rules | Dat Nguyen">
+<meta property="og:description" content="A small script that runs after every edit and tells Claude what it broke.">
+<meta property="og:url" content="https://thanhdatdev.github.io/dat-nguyen-ai/guides/automatic-checks/">
+<meta property="og:image" content="https://thanhdatdev.github.io/dat-nguyen-ai/img/desk.jpg">
+<meta name="theme-color" content="#F4F6F8">
+<script>
+document.documentElement.classList.add('js');
+if (window.WebGL2RenderingContext && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('can-3d');
+</script>
+<link rel="preload" href="../../fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=13">
+<link rel="stylesheet" href="../../css/tokens.css?v=13">
+<link rel="stylesheet" href="../../css/components.css?v=13">
+<link rel="stylesheet" href="../../css/page.css?v=13">
+<link rel="stylesheet" href="../../css/inner.css?v=13">
+</head>
+<body>
+<a class="button skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../">Dat Nguyen</a>
+    <nav aria-label="Site"><ul class="links"><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../guides/" aria-current="true">Guides</a></li></ul></nav>
+    
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../">Guides</a></li><li aria-current="page">Automatic checks</li></ol></nav>
+    <article>
+      <header class="intro plain">
+        <div>
+          <h1>Let a script remember your rules</h1>
+          <p class="lede">A rule in a note works when Claude thinks of it. A rule in a script works every time.</p>
+        </div>
+        
+      </header>
+      <section class="part" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ol class="steps"><li><h3>Claude edits a file</h3><p>Claude Code runs the script by itself after every edit. This is called a hook.</p></li><li><h3>The script looks at that file</h3><p>Say it finds a colour outside the token file. It prints one sentence on what is wrong and what to do.</p></li><li><h3>Claude reads the sentence</h3><p>Exit code 2 hands the text back, and Claude corrects the file before going on.</p></li><li><h3>At the end it asks once</h3><p>When code changed and no lesson was written, it asks whether there was something to learn.</p></li></ol>
+      </section>
+      <section class="part" aria-labelledby="files">
+        <h2 id="files">Two files</h2>
+        <div class="prose"><p>Save the script as <code>scripts/check_notes.py</code> and the settings as <code>.claude/settings.json</code>. If you already have settings, add only the hooks. Then start a new session.</p></div><div class="prompt file" data-prompt>
+          <div class="prompt-head"><h3>check_notes.py</h3><div class="actions"><a class="button" href="../files/check_notes.py" download>Download</a><button class="button copy" type="button" data-copy><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div></div>
+          <p class="prompt-text" tabindex="0" role="region" aria-label="check_notes.py">&quot;&quot;&quot;Rules a script can check. Save as scripts/check_notes.py. Needs only Python 3.9 or newer.
+
+python3 scripts/check_notes.py    checks the whole project
+start, edited, stop               are called by Claude Code, see settings.json
+&quot;&quot;&quot;
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ALWAYS = [&quot;CLAUDE.md&quot;, &quot;AGENTS.md&quot;, &quot;docs/LESSONS.md&quot;]  # read at the start of every session
+MOST = 20_000        # letters in those files together
+MOST_PART = 12_000   # letters in one file of .claude/rules
+CODE = {&quot;.py&quot;, &quot;.js&quot;, &quot;.ts&quot;, &quot;.tsx&quot;, &quot;.css&quot;, &quot;.html&quot;}
+SKIP = {&quot;node_modules&quot;, &quot;.git&quot;, &quot;dist&quot;, &quot;build&quot;, &quot;.venv&quot;}
+TOKENS = &quot;tokens.css&quot;  # the only file that may name a colour
+FORBIDDEN = [          # file ending, pattern, what to say
+    (&quot;.css&quot;, r&quot;#[0-9a-fA-F]{3,8}\b(?=[^{}]*[;}])&quot;, &quot;a colour outside the token file. Use a token from DESIGN.md&quot;),
+    (&quot;.css&quot;, r&quot;transition:\s*all&quot;, &quot;&#x27;transition: all&#x27;. Name what changes&quot;),
+]
+MARK = ROOT / &quot;.claude&quot; / &quot;.session&quot;
+RULES = ROOT / &quot;.claude&quot; / &quot;rules&quot;
+
+
+def notes():
+    bad = []
+    size = sum(len((ROOT / f).read_text(&quot;utf-8&quot;)) for f in ALWAYS if (ROOT / f).is_file())
+    if size &gt; MOST:
+        bad.append(f&quot;{&#x27;, &#x27;.join(ALWAYS)}: {size} letters together, at most {MOST}. Move what belongs to one part to .claude/rules/.&quot;)
+    for f in sorted(RULES.rglob(&quot;*.md&quot;)) if RULES.is_dir() else []:
+        text = f.read_text(&quot;utf-8&quot;)
+        if not re.match(r&quot;---\n(?:.*\n)*?paths:&quot;, text):
+            bad.append(f&quot;{f.name}: no paths at the top, so every session reads it.&quot;)
+        if len(text) &gt; MOST_PART:
+            bad.append(f&quot;{f.name}: {len(text)} letters, at most {MOST_PART}. Split it or drop what is no longer true.&quot;)
+    return bad
+
+
+def check(f):
+    if f.name == TOKENS or not f.is_file():
+        return []
+    if f.suffix == &quot;.md&quot;:
+        return notes()
+    bad = []
+    for ending, pattern, say in FORBIDDEN:
+        if f.suffix == ending:
+            for n, line in enumerate(f.read_text(&quot;utf-8&quot;).splitlines(), 1):
+                if re.search(pattern, line):
+                    bad.append(f&quot;{f.name} line {n}: {say}.&quot;)
+    return bad
+
+
+def files():
+    return [f for f in ROOT.rglob(&quot;*&quot;) if f.suffix in CODE and not SKIP &amp; set(f.relative_to(ROOT).parts)]
+
+
+def main(what):
+    if what == &quot;start&quot;:
+        MARK.parent.mkdir(exist_ok=True)
+        MARK.write_text(str(time.time()))
+        return 0
+    if what in (&quot;edited&quot;, &quot;stop&quot;):
+        given = json.loads(sys.stdin.read() or &quot;{}&quot;)
+        if what == &quot;edited&quot;:
+            name = (given.get(&quot;tool_input&quot;) or {}).get(&quot;file_path&quot;)
+            bad = check(Path(name)) if name else []
+        else:
+            if given.get(&quot;stop_hook_active&quot;) or not MARK.exists():
+                return 0
+            began = float(MARK.read_text())
+            lessons = [ROOT / &quot;docs/LESSONS.md&quot;, *(RULES.rglob(&quot;*.md&quot;) if RULES.is_dir() else [])]
+            if any(f.is_file() and f.stat().st_mtime &gt; began for f in lessons) or not any(f.stat().st_mtime &gt; began for f in files()):
+                return 0
+            MARK.unlink()  # ask once per session
+            bad = [&quot;Code changed and no lesson was written. If a bug was fixed or the owner corrected something, add one line: what broke, why, what to do. If there is nothing to learn, just finish.&quot;]
+        print(&quot;\n&quot;.join(bad), file=sys.stderr)
+        return 2 if bad else 0  # 2 hands the text back to Claude
+    bad = notes() + [b for f in files() for b in check(f)]
+    print(&quot;\n&quot;.join(bad) or &quot;All good.&quot;)
+    return 1 if bad else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv[1] if len(sys.argv) &gt; 1 else &quot;&quot;))</p>
+          <div class="result" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
+        </div><div class="prompt file" data-prompt>
+          <div class="prompt-head"><h3>settings.json</h3><div class="actions"><a class="button" href="../files/settings.json" download>Download</a><button class="button copy" type="button" data-copy><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div></div>
+          <p class="prompt-text" tabindex="0" role="region" aria-label="settings.json">{
+  &quot;hooks&quot;: {
+    &quot;SessionStart&quot;: [{ &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 \&quot;$CLAUDE_PROJECT_DIR/scripts/check_notes.py\&quot; start&quot; }] }],
+    &quot;PostToolUse&quot;: [{ &quot;matcher&quot;: &quot;Edit|Write&quot;, &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 \&quot;$CLAUDE_PROJECT_DIR/scripts/check_notes.py\&quot; edited&quot; }] }],
+    &quot;Stop&quot;: [{ &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 \&quot;$CLAUDE_PROJECT_DIR/scripts/check_notes.py\&quot; stop&quot; }] }]
+  }
+}</p>
+          <div class="result" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
+        </div>
+      </section>
+      <section class="part" aria-labelledby="add">
+        <h2 id="add">Add your own rules</h2>
+        <div class="prose"><p>Each line in <code>FORBIDDEN</code> is a file ending, a pattern and a sentence. Write the sentence for Claude: name the problem, then the way out.</p></div><div class="prompt" data-prompt>
+          <div class="prompt-head"><h3>Turn your notes into checks</h3><button class="button copy" type="button" data-copy><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+          <p class="prompt-text" tabindex="-1">Read our notes and lessons. Find the rules a script could check without guessing, such as a pattern in a file, a name, a missing translation or a file that is too long. For each one, show me the check and a file it would stop. Add only the ones I approve to scripts/check_notes.py. For each, prove that it stops the wrong case and lets the right one through.</p>
+          <div class="result" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
+        </div>
+      </section>
+      <section class="part" aria-labelledby="mine">
+        <h2 id="mine">Checks that earned their place</h2>
+        <dl class="rules"><div><dt>A name given twice</dt><dd>Two functions in one Python file had the same name. The second replaced the first without a word, and uploading broke while every test passed.</dd></div><div><dt>Words in the wrong file</dt><dd>All text people read lives in two language files. The script finds missing keys, unused keys and text left in the code.</dd></div><div><dt>Notes that point to nothing</dt><dd>A rule for a renamed folder never loads. The script says so.</dd></div><div><dt>The same class twice</dt><dd>Two parts of a page shared a class name, and one squeezed the other.</dd></div></dl>
+      </section>
+    </article>
+    <section class="next" aria-labelledby="next">
+      <h2 id="next">Next</h2>
+      <ul class="guides"><li><h3><a href="../safe-agents/">Keep an AI agent away from your money and your accounts</a></h3></li><li><h3><a href="../drawing-prompts/">Draw the same character twice with a free model</a></h3></li></ul>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap"><div><h2><a href="../../drawn-by-nobody/">Drawn by Nobody</a></h2><ul><li><a href="https://www.youtube.com/@drawnbynobodyfilms">YouTube<span class="sr">: Drawn by Nobody</span></a></li><li><a href="https://www.facebook.com/drawnbynobody">Facebook<span class="sr">: Drawn by Nobody</span></a></li></ul></div><div><h2><a href="../../ai-knowledge/">AI Knowledge</a></h2><ul><li><a href="https://www.youtube.com/@kienthucai_vn">YouTube<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.facebook.com/kienthucaivn">Facebook<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.tiktok.com/@kienthucai_vn">TikTok<span class="sr">: AI Knowledge</span></a></li></ul></div><div><h2><a href="../../guides/">Guides</a></h2><ul><li><a href="../../guides/save-tokens/">Save tokens</a></li><li><a href="../../guides/design-md/">DESIGN.md</a></li><li><a href="../../guides/project-notes/">Project notes</a></li></ul></div></div>
+</footer>
+<script src="../../js/page.js?v=13" defer></script>
+<script>if (document.documentElement.classList.contains('can-3d')) import('../../js/scene.min.js?v=13').catch(() => document.documentElement.classList.remove('can-3d'));</script>
+</body>
+</html>

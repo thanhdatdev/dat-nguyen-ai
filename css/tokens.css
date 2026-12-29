@@ -15,6 +15,7 @@
   --font: "Roboto", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --size-hero: clamp(2.5rem, 5vw, 4rem);
+  --size-side: clamp(2rem, 4vw, 3.25rem);
   --size-h1: 2.25rem;
   --size-h2: 1.5rem;
   --size-action: 1.25rem;
@@ -30,6 +31,7 @@
   --s6: calc(var(--u) * 6);
   --s8: calc(var(--u) * 8);
   --section: clamp(4rem, 8vw, 8rem);
+  --gutter: clamp(2rem, 6vw, 5rem);
   --page: 1280px;
   --side: 1.5rem;
   --target: 2.75rem;
@@ -52,6 +54,8 @@
   --fast: 200ms;
   --enter: 420ms;
   --stagger: 80ms;
+  --turn: 700ms;
+  --ease-turn: cubic-bezier(0.65, 0, 0.35, 1);
 
   --z-nav: 100;
 }

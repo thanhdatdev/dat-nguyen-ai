@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw the same character twice with a free model | Dat Nguyen</title>
+<meta name="description" content="What a small drawing model does with your words, learned from its mistakes.">
+<link rel="canonical" href="https://thanhdatdev.github.io/dat-nguyen-ai/guides/drawing-prompts/">
+<meta property="og:title" content="Draw the same character twice with a free model | Dat Nguyen">
+<meta property="og:description" content="What a small drawing model does with your words, learned from its mistakes.">
+<meta property="og:url" content="https://thanhdatdev.github.io/dat-nguyen-ai/guides/drawing-prompts/">
+<meta property="og:image" content="https://thanhdatdev.github.io/dat-nguyen-ai/img/desk.jpg">
+<meta name="theme-color" content="#F4F6F8">
+<script>
+document.documentElement.classList.add('js');
+if (window.WebGL2RenderingContext && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('can-3d');
+</script>
+<link rel="preload" href="../../fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=13">
+<link rel="stylesheet" href="../../css/tokens.css?v=13">
+<link rel="stylesheet" href="../../css/components.css?v=13">
+<link rel="stylesheet" href="../../css/page.css?v=13">
+<link rel="stylesheet" href="../../css/inner.css?v=13">
+</head>
+<body>
+<a class="button skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../">Dat Nguyen</a>
+    <nav aria-label="Site"><ul class="links"><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../guides/" aria-current="true">Guides</a></li></ul></nav>
+    
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../">Guides</a></li><li aria-current="page">Drawing prompts</li></ol></nav>
+    <article>
+      <header class="intro">
+        <div>
+          <h1>Draw the same character twice with a free model</h1>
+          <p class="lede">FLUX.2 klein is free and draws on my MacBook. It reads every word you write and puts it somewhere. Once you know that, most mistakes have a cause you can find.</p>
+        </div>
+        <div class="prop" data-prop="flipbook" aria-hidden="true"></div>
+      </header>
+      <section class="part" aria-labelledby="order">
+        <h2 id="order">The order that works</h2>
+        <ol class="steps"><li><h3>Draw the character sheet</h3><p>One person on plain grey, from several sides, with a large face.</p></li><li><h3>Draw the place, empty</h3><p>Nobody in it. Whoever stands in that picture comes back in every shot.</p></li><li><h3>Draw each shot from those two</h3><p>Always from the sheet, never from the last picture. Otherwise the face drifts a little each time.</p></li><li><h3>Count at full size</h3><p>Arms, hands, legs, shoes. A small preview hides the third hand.</p></li><li><h3>Three tries, then stage it differently</h3><p>If it fails three times, move the camera, hide the hands or tell the moment with a cut.</p></li></ol>
+      </section>
+      <section class="part" aria-labelledby="words">
+        <h2 id="words">Choosing the words</h2>
+        <dl class="rules"><div><dt>Start with the framing</dt><dd>“Close-up of her head and shoulders at eye level, facing left.” The first words count most.</dd></div><div><dt>Say the light last</dt><dd>Where it comes from and its colour.</dd></div><div><dt>Name only what is there</dt><dd>Things you forbid tend to appear. I listed “beard, glasses, headwear” to keep them on the characters who had them, and a teacher grew a beard.</dd></div><div><dt>Give hands one job</dt><dd>“Her right arm reaches across the counter, the hand flat on the cloth.” Or leave them out of the picture.</dd></div><div><dt>Two people at most</dt><dd>Three hardly ever work.</dd></div><div><dt>Look for the cause first</dt><dd>Every watercolour had a ragged white rim. Asking for no border changed nothing. The words “soft watercolor edges” in my own style had asked for it.</dd></div></dl>
+      </section>
+      <section class="part" aria-labelledby="prompts">
+        <h2 id="prompts">Two prompts</h2>
+        <div class="prompt" data-prompt>
+          <div class="prompt-head"><h3>The empty place</h3><button class="button copy" type="button" data-copy><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+          <p class="prompt-text" tabindex="-1">[A small tea shop on a corner at dusk], empty, nobody in it. Wide view at eye level. [A wooden counter on the left, three low stools, a shelf of glass jars behind]. [Warm lamp light from the right, blue evening light through the open front]. Hand-drawn anime background, clean lines, soft colours, no text.</p>
+          <div class="result" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
+        </div><div class="prompt" data-prompt>
+          <div class="prompt-head"><h3>One shot, sent with the sheet and the place</h3><button class="button copy" type="button" data-copy><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+          <p class="prompt-text" tabindex="-1">Medium shot at eye level, three-quarter view facing right. The woman from the reference sheet stands behind the counter of the tea shop. Her right hand rests flat on the wood. She has just heard bad news: eyes lowered, mouth closed. Warm lamp light from the right. The shelf of jars is out of focus behind her. The lowest fifth of the picture is calm and empty.</p>
+          <div class="result" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg><p></p></div>
+        </div><div class="prose"><p>The words in square brackets are examples. For the character sheet, use the prompt on the <a href="../../drawn-by-nobody/43-second-anime/">43-second anime page</a>.</p></div>
+      </section>
+      <section class="part" aria-labelledby="from">
+        <h2 id="from">Where this comes from</h2>
+        <div class="prose"><p>The model runs with <a href="https://github.com/mflux-community/mflux">mflux</a>. The way to describe framing, hands and light began with <a href="https://github.com/makevoid/claude-make-an-anime">claude-make-an-anime</a> by makevoid (MIT). The mistakes are mine, and <a href="../../drawn-by-nobody/mozart-smiling/">some of them are funny</a>.</p></div>
+      </section>
+    </article>
+    <section class="next" aria-labelledby="next">
+      <h2 id="next">Next</h2>
+      <ul class="guides"><li><h3><a href="../make-a-video/">Make a video with AI and stay the author</a></h3></li><li><h3><a href="../plan-before-code/">Agree on the work before Claude builds it</a></h3></li></ul>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap"><div><h2><a href="../../drawn-by-nobody/">Drawn by Nobody</a></h2><ul><li><a href="https://www.youtube.com/@drawnbynobodyfilms">YouTube<span class="sr">: Drawn by Nobody</span></a></li><li><a href="https://www.facebook.com/drawnbynobody">Facebook<span class="sr">: Drawn by Nobody</span></a></li></ul></div><div><h2><a href="../../ai-knowledge/">AI Knowledge</a></h2><ul><li><a href="https://www.youtube.com/@kienthucai_vn">YouTube<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.facebook.com/kienthucaivn">Facebook<span class="sr">: AI Knowledge</span></a></li><li><a href="https://www.tiktok.com/@kienthucai_vn">TikTok<span class="sr">: AI Knowledge</span></a></li></ul></div><div><h2><a href="../../guides/">Guides</a></h2><ul><li><a href="../../guides/save-tokens/">Save tokens</a></li><li><a href="../../guides/design-md/">DESIGN.md</a></li><li><a href="../../guides/project-notes/">Project notes</a></li></ul></div></div>
+</footer>
+<script src="../../js/page.js?v=13" defer></script>
+<script>if (document.documentElement.classList.contains('can-3d')) import('../../js/scene.min.js?v=13').catch(() => document.documentElement.classList.remove('can-3d'));</script>
+</body>
+</html>
