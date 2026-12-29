@@ -19,6 +19,10 @@ It's a static page. Serve the folder with any web server, for example `python3 -
 
 Fonts: Roboto and JetBrains Mono, SIL Open Font License 1.1.
 
+## Logo
+
+The files are in `brand/`. The header uses `logo.svg`, the browser tab `icon-small.svg`, phones `apple-touch-icon.png`.
+
 ## 3D
 
 `src/scene.js` holds the three.js scenes. On the homepage a pencil draws the town once (`hero`). The page loads the bundle, `js/scene.min.js`. After changing the source, rebuild it:

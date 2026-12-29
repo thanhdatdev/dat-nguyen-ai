@@ -210,6 +210,8 @@ def head(r, path, title, desc, image):
 document.documentElement.classList.add('js');
 if (window.WebGL2RenderingContext && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('can-3d');
 </script>
+<link rel="icon" href="{r}brand/icon-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{r}brand/apple-touch-icon.png">
 <link rel="preload" href="{r}fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
 ''' + '\n'.join(f'<link rel="stylesheet" href="{r}css/{c}.css?v={V}">' for c in ('fonts', 'tokens', 'components', 'page', 'inner')) + '\n</head>'
 
@@ -226,7 +228,7 @@ def top(r, current, here=False):
 <a class="button skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{r}">Dat Nguyen</a>
+    <a class="brand" href="{r}"><img src="{r}brand/logo.svg" width="147" height="32" alt="Dat Nguyen"></a>
     <nav aria-label="Site"><ul class="links">{li}</ul></nav>
     {follow}
   </div>
