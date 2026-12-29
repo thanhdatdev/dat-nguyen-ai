@@ -1,0 +1,57 @@
+/* Every colour and measure on the page comes from here. Source: DESIGN.md */
+:root {
+  --surface: #F4F6F8;
+  --shadow-light: #FFFFFF;
+  --shadow-dark: #D1D9E6;
+  --text: #2C2C2C;
+  --accent: #EB5757;
+
+  /* Mixed only from the colours above */
+  --accent-hover: color-mix(in srgb, var(--accent) 92%, var(--text));
+  --text-soft: color-mix(in srgb, var(--text) 80%, var(--surface));
+  --edge: color-mix(in srgb, var(--text) 62%, var(--surface));
+  --tint: color-mix(in srgb, var(--shadow-dark) 40%, var(--surface));
+
+  --font: "Roboto", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --size-hero: clamp(2.5rem, 5vw, 4rem);
+  --size-h1: 2.25rem;
+  --size-h2: 1.5rem;
+  --size-action: 1.25rem;
+  --size-body: 1rem;
+  --size-small: 0.875rem;
+  --measure: 72ch;
+
+  --u: 0.5rem;
+  --s1: var(--u);
+  --s2: calc(var(--u) * 2);
+  --s3: calc(var(--u) * 3);
+  --s4: calc(var(--u) * 4);
+  --s6: calc(var(--u) * 6);
+  --s8: calc(var(--u) * 8);
+  --section: clamp(4rem, 8vw, 8rem);
+  --page: 1280px;
+  --side: 1.5rem;
+  --target: 2.75rem;
+
+  --r-sm: 20px;
+  --r-md: 40px;
+  --r-lg: 60px;
+  --r-round: 50%;
+  --line: 1px;
+  --line-control: 1.5px;
+  --line-flow: 3px;
+
+  --card: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --raised: 8px 8px 20px var(--shadow-dark), -8px -8px 20px var(--shadow-light);
+  --raised-small: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --pressed: inset 6px 6px 14px var(--shadow-dark), inset -6px -6px 14px var(--shadow-light);
+  --pressed-small: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 200ms;
+  --enter: 420ms;
+  --stagger: 80ms;
+
+  --z-nav: 100;
+}
